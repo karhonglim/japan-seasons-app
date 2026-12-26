@@ -1,5 +1,6 @@
 package io.github.karhonglim.japanseasons
 
+import androidx.activity.compose.LocalActivity
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -19,6 +20,7 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.DisposableEffect
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
@@ -26,6 +28,7 @@ import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.unit.dp
+import androidx.core.view.WindowCompat
 import java.time.format.DateTimeFormatter
 import java.util.Locale
 
@@ -37,6 +40,13 @@ fun PhotoScreen(catalog: Catalog, photos: List<Photo>, startId: String, saved: S
     if (photos.isEmpty()) return
     val pager = rememberPagerState(photos.indexOfFirst { it.id == startId }.coerceAtLeast(0)) { photos.size }
     val photo = photos[pager.currentPage]; val place = catalog.place(photo.place)
+    val window = LocalActivity.current?.window
+    if (window != null) DisposableEffect(window) {   // white system icons while the screen is black
+        val bars = WindowCompat.getInsetsController(window, window.decorView)
+        val before = bars.isAppearanceLightStatusBars to bars.isAppearanceLightNavigationBars
+        bars.isAppearanceLightStatusBars = false; bars.isAppearanceLightNavigationBars = false
+        onDispose { bars.isAppearanceLightStatusBars = before.first; bars.isAppearanceLightNavigationBars = before.second }
+    }
     val context = LocalContext.current; val quiet = Color(0xFFB9BEC8)
     MaterialTheme(MaterialTheme.colorScheme.copy(primary = Color.White, onSurface = Color.White), typography = MaterialTheme.typography) {
         Column(Modifier.fillMaxSize().background(Color(0xFF0B0C10)).statusBarsPadding().navigationBarsPadding()) {

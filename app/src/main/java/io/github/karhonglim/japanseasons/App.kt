@@ -2,6 +2,7 @@ package io.github.karhonglim.japanseasons
 
 import android.app.Application
 import android.content.Intent
+import android.os.Build
 import android.os.Bundle
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
@@ -21,6 +22,7 @@ class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         enableEdgeToEdge()
+        if (Build.VERSION.SDK_INT >= 29) window.isNavigationBarContrastEnforced = false   // screens keep clear of the buttons themselves
         if (savedInstanceState == null) openTrip = intent.getBooleanExtra(Reminders.OPEN_TRIP, false)
         val catalog = Catalog.get(this)
         val store = (application as App).store

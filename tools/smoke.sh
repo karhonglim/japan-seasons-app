@@ -10,7 +10,7 @@ tap() { # tap the first thing whose text or description is $1
 import re, sys
 s = open('smoke/ui.xml', errors='ignore').read()
 for n in re.findall(r'<node [^>]*>', s):
-    if f'text="{sys.argv[1]}"' in n or f'content-desc="{sys.argv[1]}"' in n:
+    if f'text="{sys.argv[1]}"'.lower() in n.lower() or f'content-desc="{sys.argv[1]}"'.lower() in n.lower():
         a, b, c, d = map(int, re.search(r'bounds="\[(\d+),(\d+)\]\[(\d+),(\d+)\]"', n).groups()); print((a + c) // 2, (b + d) // 2); break
 P
 )
@@ -36,6 +36,7 @@ tap Map; shot 3-map
 tap Trip; tap "Remind me before a season starts"; tap Allow; shot 4-trip
 adb shell am force-stop $app; adb shell am start -W -n $app/.MainActivity; sleep 5
 tap Trip; tap Senso-ji; shot 5-saved-after-restart
+adb shell input tap 300 1000; sleep 4; shot 6-photo
 adb shell dumpsys jobscheduler | grep -q "$app" || { echo "The daily check is not scheduled"; exit 1; }
 if adb logcat -d -b crash | grep -q "$app"; then adb logcat -d -b crash; exit 1; fi
 echo "Release build works"

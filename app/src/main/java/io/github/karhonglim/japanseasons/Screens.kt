@@ -122,7 +122,7 @@ private fun MonthStrip(month: Int, onMonth: (Int) -> Unit) {
 fun MomentScreen(catalog: Catalog, m: Moment, saved: Set<String>, onBack: () -> Unit, onToggle: (String) -> Unit, onPlace: (String) -> Unit, onPhoto: (String) -> Unit) {
     val today = LocalToday.current
     val photos = catalog.photosOf(m)
-    LazyColumn(Modifier.fillMaxSize(), contentPadding = PaddingValues(bottom = 32.dp)) {
+    LazyColumn(Modifier.fillMaxSize().navigationBarsPadding(), contentPadding = PaddingValues(bottom = 32.dp)) {
         item { BackBar(onBack) }
         item {
             Column(Modifier.padding(horizontal = Edge).padding(bottom = 18.dp)) {
@@ -153,7 +153,7 @@ private fun PhotoStrip(catalog: Catalog, photos: List<Photo>, onPhoto: (String) 
 fun PlaceScreen(catalog: Catalog, p: Place, saved: Boolean, onBack: () -> Unit, onToggle: () -> Unit, onMoment: (String) -> Unit, onPhoto: (String) -> Unit) {
     val context = LocalContext.current; val today = LocalToday.current
     val photos = catalog.photosOf(p.id); val moments = catalog.momentsOf(p.id)
-    LazyColumn(Modifier.fillMaxSize(), contentPadding = PaddingValues(bottom = 32.dp)) {
+    LazyColumn(Modifier.fillMaxSize().navigationBarsPadding(), contentPadding = PaddingValues(bottom = 32.dp)) {
         item { BackBar(onBack) { SaveButton(p, saved, onToggle) } }
         item {
             Row(Modifier.fillMaxWidth().padding(horizontal = Edge).padding(bottom = 18.dp), Arrangement.SpaceBetween) {
